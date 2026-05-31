@@ -46,3 +46,34 @@ Contexte du projet : Réalisé dans le cadre de la SAE S1-01 (Implémentation d'
 - Persistance des Données et Apprentissage à la Volée
   
   - Écriture Dynamique : Sauvegarde en temps réel des nouvelles connaissances acquises directement dans le fichier d'association pour que le chatbot s'en rappelle lors des prochaines sessions.
+
+## Structure du projet
+
+```
+ProjetChatbot/
+├── src/
+│   ├── Chatbot.java          # Point d'entrée — Boucle principale (CLI) et logique d'état
+│   ├── Utilitaire.java       # Parsing des fichiers, tokenisation et recherche de correspondance
+│   ├── Index.java            # Structure d'index inversé pour optimiser les performances
+│   └── Thesaurus.java        # Module de substitution des synonymes
+├── reponses.txt              # Base de données brute des connaissances (~500 entrées)
+├── questions-reponses.txt    # Table de hachage logique entre mots-clés et index de réponses
+├── mots-outils.txt           # Liste noire des mots à ignorer pour l'analyse sémantique
+└── thesaurus.txt             # Dictionnaire des synonymes gérés
+```
+
+## Exemple d'utilisation
+
+```
+> J'attends tes questions de culture générale.
+> Quelle est la capitale des Etats-Unis ?
+> La capitale des Etats-Unis est Washington.
+
+> Quel est son monument le plus célèbre ?
+> La Maison Blanche est le monument le plus emblématique de Washington. (Interprété grâce au contexte : Washington)
+
+> Qui a inventé le téléphone ?
+> Je ne sais pas. Je vais te l'apprendre. Je t'écoute.
+> Alexander Graham Bell en 1876
+> Très bien, c'est noté. (Sauvegardé automatiquement dans le fichier)
+```
